@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 เหตุผลที่ชอบม่อน</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Mitr', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(225, 90, 120, 0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #ff477e;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #ff7096;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .display-box {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px dashed #ffb3c6;
+        }
+
+        .love-quote {
+            font-size: 1.25rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+            font-weight: 400;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .btn {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+            transition: all 0.2s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #ff5c8a;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 71, 126, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ff477e;
+            border: 2px solid #ff477e;
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 71, 126, 0.1);
+            color: #ff477e;
+            box-shadow: none;
+        }
+
+        /* โซนแสดงรายการทั้งหมด */
+        .list-container {
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            text-align: left;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: none;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .list-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        .list-item span {
+            color: #ff477e;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* เอฟเฟกต์หัวใจลอย */
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            animation: floatUp 3s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* ปรับแต่ง Scrollbar ของลิสต์ */
+        .list-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .list-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .list-container::-webkit-scrollbar-thumb {
+            background: #ffb3c6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>100 เหตุผลที่ชอบม่อน</h1>
+        <p class="subtitle" id="counter">กดปุ่มด้านล่างเพื่อสุ่มความรู้สึกนะ (เหลืออีก 100 ประโยค)</p>
+
+        <div class="display-box">
+            <div class="love-quote" id="quote-text">ยินดีต้อนรับสู่พื้นที่ที่เต็มไปด้วยความรู้สึกดีๆ ที่มีให้ม่อนนะ❤️</div>
+        </div>
+
+        <button class="btn" id="random-btn" onclick="getRandomQuote()">สุ่มประโยคบอกชอบม่อน</button>
+        <button class="btn btn-secondary" id="toggle-list-btn" onclick="toggleList()">ดูทั้งหมด 100 ประโยค</button>
+
+        <div class="list-container" id="list-container">
+            <!-- รายการประโยคทั้งหมดจะถูกใส่ตรงนี้ด้วย JS -->
+        </div>
+    </div>
+
+    <script>
+        // 100 ประโยคบอกชอบแบบระบุชื่อม่อนแบบไม่ซ้ำกัน
+        const quotes = [
+            "ชอบเวลาที่ม่อนเล่าเรื่องที่ม่อนสนใจ ตาของม่อนเป็นประกายมากเลย",
+            "ชอบรอยยิ้มของม่อน มันทำให้โลกที่หม่นหมองสดใสขึ้นมาทันที",
+            "ชอบความใส่ใจของม่อนที่มีให้คนรอบข้างเสมอเลยนะ",
+            "ชอบเสียงหัวเราะของม่อน มันคือเสียงโปรดของฉันเลย",
+            "ชอบเวลาที่ม่อนทำท่าทางจริงจัง มันดูมีเสน่ห์มากๆ",
+            "ชอบที่ม่อนเป็นคนรับฟัง และคอยเข้าใจคนอื่นเสมอ",
+            "ชอบความใจดีและมุมอ่อนโยนของม่อน",
+            "ชอบเวลาที่ม่อนเปิ่นๆ เอ๋อๆ มันน่าเอ็นดูจนฉันหุบยิ้มไม่ได้",
+            "ชอบคำพูดให้กำลังใจของม่อน มันมีพลังต่อใจฉันมากๆ เลย",
+            "ชอบที่ม่อนเป็นตัวของตัวเองแบบนี้ ไม่ต้องพยายามเหมือนใครเลยนะ",
+            "ชอบความคิดและมุมมองชีวิตของม่อน มันทำให้ฉันได้เรียนรู้เยอะเลย",
+            "ชอบเวลาที่ม่อนเรียกชื่อฉัน มันฟังดูพิเศษกว่าคนอื่นเรียกยังไงไม่รู้",
+            "ชอบความตั้งใจและตั้งมั่นของม่อนเวลาทำอะไรสักอย่าง",
+            "ชอบเวลาที่ม่อนเขิน หน้าแดงๆ ตอนนั้นน่ารักที่สุดเลย",
+            "ชอบวิธีที่ม่อนจัดการกับปัญหาต่างๆ ด้วยความใจเย็น",
+            "ชอบสไตล์การแต่งตัวของม่อน ดูดีในแบบของม่อนเสมอเลย",
+            "ชอบเพลงที่ม่อนแนะนำมา ตอนนี้กลายเป็นเพลงโปรดของฉันไปแล้ว",
+            "ชอบเวลานั่งเงียบๆ ข้างม่อนแต่กลับไม่รู้สึกอึดอัดเลยสักนิด",
+            "ชอบที่ม่อนคอยเป็นเซฟโซนที่ดีและรับฟังทุกเรื่องราวของฉัน",
+            "ชอบความตลกและความกวนนิดๆ ของม่อน อยู่ด้วยแล้วไม่มีเบื่อเลย",
+            "ชอบที่ม่อนจำรายละเอียดเล็กๆ น้อยๆ เกี่ยวกับฉันได้ด้วย",
+            "ชอบการส่งสติกเกอร์ไลน์ของม่อน มันน่ารักเหมือนคนส่งไม่มีผิด",
+            "ชอบกลิ่นหอมอ่อนๆ เวลาที่ม่อนเดินผ่าน",
+            "ชอบความอดทนและจิตใจที่เข้มแข็งของม่อนนะ",
+            "ชอบเวลาที่ม่อนบ่นกระปอดกระแปดแต่สุดท้ายก็ยอมทำตามอยู่ดี",
+            "ชอบพลังบวกที่แผ่ออกมาจากตัวของม่อนในทุกๆ วัน",
+            "ชอบเวลาที่ม่อนทำอาหารหรือเลือกของกิน ดูมีความสุขและน่าอร่อยมาก",
+            "ชอบความฉลาด ไหวพริบดี และความเก่งของม่อน",
+            "ชอบที่ม่อนเป็นคนรักสัตว์และอ่อนโยนกับสิ่งมีชีวิตเล็กๆ",
+            "ชอบเวลาที่ม่อนง่วงนอนแล้วตาปรือๆ เห็นแล้วน่าแกล้งชะมัด",
+            "ชอบสายตาคู่สวยของม่อนเวลาที่มองตรงมาที่ฉัน",
+            "ชอบความซุ่มซ่ามเล็กๆ น้อยๆ ของม่อนที่ทำให้ฉันอยากคอยดูแลอยู่ข้างๆ",
+            "ชอบเวลาที่ม่อนลูบหัวหรือแสดงความอบอุ่นให้กัน",
+            "ชอบความสม่ำเสมอในความรู้สึกและทุกการกระทำของม่อน",
+            "ชอบที่ม่อนเปิดใจยอมรับในสิ่งที่เป็นตัวตนของฉันจริงๆ",
+            "ชอบเวลาที่ม่อนพิมพ์ข้อความยาวๆ มาหาเพื่ออธิบายหรือเล่าอะไรให้ฟัง",
+            "ชอบความพยายามของม่อนที่จะทำให้คนรอบข้างมีความสุข",
+            "ชอบวิธีที่ม่อนคอยปลอบใจเวลาที่ฉันต้องเจอเรื่องแย่ๆ มา",
+            "ชอบเวลาที่ม่อนมั่นใจในตัวเอง มันดูเท่และเปล่งประกายที่สุดเลย",
+            "ชอบความรักอิสระแต่ในขณะเดียวกันม่อนก็มีความรับผิดชอบมากๆ",
+            "ชอบเวลาที่ม่อนตื่นเต้นกับสิ่งเล็กๆ น้อยๆ เช่น ท้องฟ้าสวยๆ หรือของอร่อย",
+            "ชอบกิริยาท่าทางเวลาที่ม่อนเดิน มันดูเป็นเอกลักษณ์ของม่อนดีนะ",
+            "ชอบเวลาที่ม่อนทำหน้างอตอนโดนขัดใจ น่ารักจนโกรธไม่ลง",
+            "ชอบความจริงใจที่ไม่เคยมีหน้ากากของม่อน",
+            "ชอบที่ม่อนคอยเตือนและคอยเป็นห่วงเป็นใยฉันเสมอ",
+            "ชอบเวลาที่ม่อนได้ลองทำสิ่งใหม่ๆ แล้วทำมันสำเร็จ",
+            "ชอบมุกตลกฝืดๆ ของม่อนนะ ที่ฉันขำได้ก็เพราะคนเล่าคือม่อนนั่นแหละ",
+            "ชอบความประหยัดและรู้จักวางแผนอนาคตของม่อนนะ",
+            "ชอบเวลาที่ม่อนทำหน้าสงสัยแล้วเอียงคอนิดๆ น่ารักมาก",
+            "ชอบที่ม่อนรักครอบครัวและใส่ใจคนรอบข้างอย่างจริงใจ",
+            "ชอบลายมือและสไตล์การพิมพ์ข้อความที่เป็นเอกลักษณ์ของม่อน",
+            "ชอบเวลาที่ม่อนงอแงนิดๆ เหมือนเด็กที่ต้องการคนคอยเอาใจ",
+            "ชอบที่ม่อนเป็นคนตรงไปตรงมา และพร้อมจะยืนหยัดในสิ่งที่ถูกต้อง",
+            "ชอบเวลาที่ได้เห็นม่อนใช้ชีวิตอย่างมีความสุขและมีรอยยิ้ม",
+            "ชอบที่ม่อนไม่เคยตัดสินคนอื่นจากภายนอกเลย",
+            "ชอบความสามารถพิเศษแปลกๆ ของม่อนที่ไม่มีใครเลียนแบบได้",
+            "ชอบเวลาที่ม่อนลืมตัวแล้วเผลอฮัมเพลงออกมาเบาๆ",
+            "ชอบความกตัญญูและเป็นคนรู้คุณคนของม่อนนะ",
+            "ชอบที่ม่อนเป็นแรงบันาลใจให้ฉันอยากพัฒนาตัวเองเป็นคนที่ดีขึ้น",
+            "ชอบเวลาที่ม่อนมาอวดของชิ้นใหม่หรือเรื่องราวดีๆ ที่ไปเจอมาให้ฟัง",
+            "ชอบวิธีที่ม่อนหัวเราะจนตาปิดเป็นสระอิ มันทำให้โลกสดใสมาก",
+            "ชอบความใจกว้างและพร้อมยอมรับความคิดเห็นที่แตกต่างของม่อน",
+            "ชอบเวลาที่ม่อนบอกว่า 'คิดถึง' มันทำให้ใจฉันฟูมากๆ เลยรู้ไหม",
+            "ชอบความโก๊ะๆ เวลาที่ม่อนทำอะไรเปิ่นๆ ในที่สาธารณะ",
+            "ชอบที่ม่อนเป็นคนมีเหตุผลเสมอและไม่เคยใช้อารมณ์ตัดสิน",
+            "ชอบเวลาที่ม่อนใส่ใจสุขภาพตัวเอง (และแถมยังชอบมาบังคับให้ฉันทำตามด้วยนะ)",
+            "ชอบน้ำเสียงสดใสของม่อนเวลาที่กำลังเล่าเรื่องตื่นเต้นๆ",
+            "ชอบความกล้าหาญที่จะเผชิญหน้ากับความกลัวของม่อน",
+            "ชอบที่ม่อนคอยซัพพอร์ตและสนับสนุนทุกๆ ความฝันของฉัน",
+            "ชอบเวลาที่ม่อนนั่งเหม่อถอนหายใจยาวๆ เห็นแล้วน่าเข้าไปกอดปลอบ",
+            "ชอบความขี้เกรงใจและมารยาทที่น่ารักของม่อน",
+            "ชอบที่ม่อนเป็นคนโรแมนติกในแบบฉบับที่เป็นตัวเอง",
+            "ชอบเวลาที่ม่อนส่งรูปถ่ายท้องฟ้าหรือสิ่งสวยงามระหว่างวันมาให้ดู",
+            "ชอบความรักสะอาดและเป็นระเบียบเรียบร้อยของม่อนนะ",
+            "ชอบเวลาที่ม่อนงอนแล้วพยายามเก็บอาการทำเป็นไม่งอน (แต่มันดูออกนะ!)",
+            "ชอบที่ม่อนนึกถึงและแคร์ความรู้สึกของฉันก่อนตัวเองเสมอเลย",
+            "ชอบรอยยิ้มมุมปากของม่อนเวลากำลังคิดแผนการสนุกๆ อยู่ในใจ",
+            "ชอบเสน่ห์ของม่อนที่แม้จะอยู่เฉยๆ ก็ยังน่าดึงดูดสายตา",
+            "ชอบเวลาที่ม่อนพิมพ์บอกฝันดีก่อนนอนในทุกๆ คืน",
+            "ชอบความช่างสังเกตของม่อนที่รู้ใจไปหมดว่าฉันกำลังคิดอะไรอยู่",
+            "ชอบที่ม่อนพร้อมจะจับมือและเดินผ่านเรื่องยากๆ ไปด้วยกัน",
+            "ชอบเวลาที่ม่อนแบ่งขนมหรือป้อนของอร่อยๆ ให้ทาน",
+            "ชอบความถ่อมตัวและไม่เคยอวดอ้างของม่อน",
+            "ชอบเวลาที่ม่อนทำหน้ามุ่ยตอนแอบหึงเบาๆ น่ารักดี",
+            "ชอบที่ม่อนคอยสร้างเสียงหัวเราะให้ในวันที่ฉันเคร่งเครียด",
+            "ชอบความเด็ดเดี่ยวและเฉียบคมเวลาที่ม่อนต้องตัดสินใจเรื่องสำคัญ",
+            "ชอบเวลาที่ม่อนแต่งหน้าบางๆ หรือต่อให้ไม่แต่งเลย ม่อนก็ยังสวยที่สุดสำหรับฉัน",
+            "ชอบที่ม่อนยอมรับในข้อเสียของฉันและคอยช่วยปรับจูนเข้าหากัน",
+            "ชอบเสียงกระซิบหรือการพูดจาคะขาเบาๆ ของม่อนนะ",
+            "ชอบความอบอุ่นที่แผ่ออกมาจากคำพูดธรรมดาๆ แต่จริงใจของม่อน",
+            "ชอบเวลาที่ม่อนส่งรอยยิ้มให้คนแปลกหน้าอย่างเป็นมิตรเสมอ",
+            "ชอบที่ม่อนเป็นคนที่พึ่งพาได้และรักษาสัญญากับฉันเสมอ",
+            "ชอบทัศนคตินักสู้และไม่เคยยอมแพ้อะไรง่ายๆ ของม่อน",
+            "ชอบเวลาที่ม่อนตั้งใจฟังฉันบ่นหรือเล่าเรื่องไร้สาระฟัง",
+            "ชอบความน่ารักที่เป็นธรรมชาติมากๆ โดยที่ม่อนไม่ต้องพยายามทำอะไรเลย",
+            "ชอบที่โลกนี้มีคนชื่อม่อนอยู่... ขอบคุณที่เกิดมาให้ชอบนะม่อน",
+            "ชอบความใจเย็นของม่อนที่คอยดึงสติฉันเวลาร้อนรน",
+            "ชอบความเข้าอกเข้าใจและยอมรับในความต่างของคนอื่นที่ม่อนมี",
+            "ชอบทุกช่วงเวลาในชีวิตตั้งแต่มีม่อนก้าวเข้ามาอยู่ด้วยกัน",
+            "ชอบทุกสิ่งทุกอย่างที่เป็นม่อน ไม่มีข้อแม้และเงื่อนไขใดๆ เลยสักข้อเดียว"
+        ];
+
+        let remainingQuotes = [...quotes];
+
+        function getRandomQuote() {
+            const quoteText = document.getElementById('quote-text');
+            const counterText = document.getElementById('counter');
+            const randomBtn = document.getElementById('random-btn');
+
+            if (remainingQuotes.length === 0) {
+                quoteText.innerHTML = "✨ ครบ 100 ประโยคแล้วนะม่อน! แต่ความรู้สึกที่มีให้...สุ่มยังไงก็ไม่มีวันหมดหรอก ❤️";
+                counterText.innerText = "ม่อนอ่านครบทุกความรู้สึกแล้วครับ";
+                randomBtn.innerText = "เริ่มสุ่มให้ม่อนใหม่อีกครั้ง";
+                remainingQuotes = [...quotes];
+                createHeart();
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * remainingQuotes.length);
+            const selectedQuote = remainingQuotes[randomIndex];
+
+            remainingQuotes.splice(randomIndex, 1);
+
+            quoteText.style.animation = 'none';
+            setTimeout(() => {
+                quoteText.innerHTML = selectedQuote;
+                quoteText.style.animation = 'fadeIn 0.5s ease';
+            }, 50);
+
+            counterText.innerText = `กดปุ่มด้านล่างเพื่อสุ่มความรู้สึกนะ (เหลืออีก ${remainingQuotes.length} ประโยค)`;
+            randomBtn.innerText = "สุ่มประโยคถัดไป";
+
+            for(let i=0; i<3; i++) {
+                setTimeout(createHeart, i * 200);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const heartTypes = ['❤️', '💖', '💗', '💝', '💕'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 2 + "s";
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        function toggleList() {
+            const listContainer = document.getElementById('list-container');
+            const toggleBtn = document.getElementById('toggle-list-btn');
+
+            if (listContainer.style.display === 'block') {
+                listContainer.style.display = 'none';
+                toggleBtn.innerText = "ดูทั้งหมด 100 ประโยค";
+            } else {
+                listContainer.style.display = 'block';
+                toggleBtn.innerText = "ซ่อนรายการทั้งหมด";
+                
+                if(listContainer.children.length === 0) {
+                    quotes.forEach((quote, index) => {
+                        const item = document.createElement('div');
+                        item.classList.add('list-item');
+                        item.innerHTML = `<span>${index + 1}.</span> ${quote}`;
+                        listContainer.appendChild(item);
+                    });
+                }
+                listContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
